@@ -1,0 +1,32 @@
+# Android binaries — 절대 커밋 금지 (고객사/실제 앱 자산 보호)
+*.apk
+*.aab
+*.dex
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local audit output (examples/report.xlsx 는 커밋 대상)
+/report.xlsx
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

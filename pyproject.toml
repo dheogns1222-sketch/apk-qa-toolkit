@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apk-qa-toolkit"
+version = "1.0.0"
+description = "APK/AndroidManifest 권한 감사 자동화 CLI — 권한 추출, 위험도 분류, xlsx 리포트, 버전 간 diff"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "dheogns1222", email = "278206568+dheogns1222-sketch@users.noreply.github.com" }]
+keywords = ["qa", "android", "apk", "androidmanifest", "permissions", "audit", "openpyxl"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Korean",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "pyaxmlparser>=0.3.27",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+apkqa = "apkqa.cli:main"
+
+[project.urls]
+Repository = "https://github.com/dheogns1222-sketch/apk-qa-toolkit"
+Issues = "https://github.com/dheogns1222-sketch/apk-qa-toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
