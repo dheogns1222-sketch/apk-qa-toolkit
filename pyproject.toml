@@ -29,7 +29,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest==9.1.1", "ruff==0.15.21"]
 
 [project.scripts]
 apkqa = "apkqa.cli:main"
