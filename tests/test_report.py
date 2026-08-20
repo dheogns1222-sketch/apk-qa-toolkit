@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from openpyxl import load_workbook
-
 from apkqa.parser import parse_xml
 from apkqa.report import AUDIT_HEADERS, AUDIT_SHEET, INFO_SHEET, build_report, judgement_for
+from openpyxl import load_workbook
 
 
 def test_report_reopens_with_expected_sheets(manifest_v2: Path, tmp_path: Path) -> None:

@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from apkqa import parser
 from apkqa.parser import Component, ManifestInfo, ManifestParseError, parse_manifest, parse_xml
 
@@ -98,3 +97,24 @@ def test_apk_extension_dispatches_to_apk_parser(
     info = parse_manifest(fake_apk)
     assert called == [fake_apk]
     assert info is sentinel
+
+
+def test_parse_apk_corrupt_binary_raises_manifest_parse_error(tmp_path: Path) -> None:
+    """오류 처리 경로(모킹 없음): 진짜 깨진 .apk(zip 형식이 아닌 바이너리)를
+    실제 pyaxmlparser로 파싱하면 원본 예외가 그대로 새지 않고
+    ManifestParseError로 감싸져야 한다 (위 테스트는 parse_apk 자체를 모킹해
+    이 실패 경로를 가려버려서 별도로 실배선 검증한다).
+    """
+    corrupt_apk = tmp_path / "broken.apk"
+    corrupt_apk.write_bytes(b"this is not a zip/apk file at all" * 10)
+    with pytest.raises(ManifestParseError, match="APK 파싱 실패"):
+        parser.parse_apk(corrupt_apk)
+
+
+def test_parse_manifest_dispatches_corrupt_apk_end_to_end(tmp_path: Path) -> None:
+    """오류 처리 경로: 확장자 분기(parse_manifest)를 거쳐도 깨진 APK는
+    동일하게 ManifestParseError로 실패해야 한다 (실배선, 모킹 없음)."""
+    corrupt_apk = tmp_path / "broken.apk"
+    corrupt_apk.write_bytes(b"\x00\x01\x02garbage-not-a-zip")
+    with pytest.raises(ManifestParseError):
+        parse_manifest(corrupt_apk)
