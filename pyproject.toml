@@ -52,3 +52,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff.lint.isort]
+# 1차/3차 분류를 추론에 맡기면 환경마다 판정이 갈린다. 선언해서 고정한다.
+known-first-party = ["apkqa"]

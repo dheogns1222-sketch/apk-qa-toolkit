@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+
 from apkqa import parser
 from apkqa.parser import Component, ManifestInfo, ManifestParseError, parse_manifest, parse_xml
 

@@ -5,8 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from apkqa.cli import main
 from openpyxl import load_workbook
+
+from apkqa.cli import main
 
 
 def test_cli_audit_creates_reopenable_xlsx(
